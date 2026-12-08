@@ -80,7 +80,8 @@ for (const name of shots) {
 writeFileSync(join(out, 'dossier.json'), buildDossier(out, { text_max_bytes: TEXT_MAX_BYTES, screenshots: SCREENSHOT_CAPS, dashboard: { max_files: 400, max_bytes: 4_194_304 } }));
 
 process.stdout.write(
-  `token radar: ${snapshot.protocols.length} protocols, ${snapshot.watchlist.length} on the watchlist, ${board.length} rows scored (${radar.early_size} early, ${radar.live_size} live set aside)\n` +
-    `token radar: top implied $${board[0]!.implied_value_usd.toLocaleString('en-US')} (${board[0]!.name}), total implied $${radar.total_implied_usd.toLocaleString('en-US')}\n` +
+  `token radar: ${snapshot.protocols.length} protocols, ${snapshot.watchlist.length} on the watchlist, ${board.length} rows scored (${radar.early_size} early, ${radar.above_floor_size} above-floor not on watchlist, ${radar.live_size} live set aside)\n` +
+    `token radar: top EV $${board[0]!.implied_value_usd.toLocaleString('en-US')} (${board[0]!.name}), total EV $${radar.total_implied_usd.toLocaleString('en-US')}, total value-if-launched $${radar.total_value_if_launched_usd.toLocaleString('en-US')}\n` +
+    `token radar: size fit slope ${radar.fit.slope} R2 ${radar.fit.r2} on ${radar.fit.n} live protocols; LOO median |log err| ${radar.validation.median_log_error} (${Math.round(radar.validation.within_2x * 100)}% within 2x) vs global baseline ${radar.validation.baseline_median_log_error} (${Math.round(radar.validation.baseline_within_2x * 100)}% within 2x)\n` +
     `token radar: wrote ${join(out, 'board.json')}, ${join(out, 'data.js')}, ${join(out, 'dashboard')} (3 files), ${join(out, 'screenshots')} (${shots.length} images) and ${join(out, 'dossier.json')}\n`,
 );

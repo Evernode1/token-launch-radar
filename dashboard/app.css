@@ -89,3 +89,33 @@ footer{color:var(--muted);font-size:13px;padding:4px 0 30px}
 .empty{padding:26px;text-align:center;color:var(--muted)}
 @media (max-width:860px){.kpis,.detail .grid,.two{grid-template-columns:1fr 1fr}h1{font-size:26px}}
 @media (max-width:560px){.kpis,.detail .grid,.two{grid-template-columns:1fr}}
+
+/* v2 additions: charts, presets, compare, risk, score detail. */
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:12px}
+.charts h3{font-size:15px;margin-bottom:6px}
+.chart{width:100%;height:auto;display:block}
+.chart .cl{font:600 11.5px system-ui,sans-serif;fill:#15211d}
+.chart .cv{font:600 11.5px ui-monospace,Menlo,Consolas,monospace;fill:#15211d}
+.chart .ca{font:400 10.5px ui-monospace,Menlo,Consolas,monospace;fill:#5c6b64}
+.chart .cv.c,.chart .ca.c{text-anchor:middle}
+.chart .cb{fill:#0e7a5f}
+.chart .cb.hot{fill:#9a7414}
+.chart .cg{stroke:#e7e9e0;stroke-width:1}
+.chart .dot-w{fill:#0e7a5f}
+.chart .dot-e{fill:#9a7414;opacity:.75}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.preset{padding:8px 14px;border:1px solid var(--border);border-radius:999px;background:#fff;font-weight:650;font-size:13.5px}
+.preset.on{background:#10231f;color:#fff;border-color:#10231f}
+.preset:hover{border-color:var(--accent)}
+.sub2{display:block;font-size:11.5px;color:var(--muted);font-family:var(--font-num)}
+.risk{display:inline-block;padding:2px 8px;border-radius:999px;font:600 11px/1.6 var(--font-num);white-space:nowrap}
+.risk.r-low{background:#dff0ea;color:#0a5c48}
+.risk.r-medium{background:#f7ecd2;color:#7a5c0e}
+.risk.r-high{background:#fbe3e0;color:#8c2b21}
+.badge.above{background:#e4e9f7;color:#2c4a8a}
+table.cmp-t td,table.cmp-t th{vertical-align:top}
+table.cmp-t th{white-space:normal}
+details{margin-top:14px}
+details summary{cursor:pointer;font-weight:700;padding:8px 0}
+input.cmp{width:16px;height:16px;cursor:pointer}
+@media (max-width:860px){.charts{grid-template-columns:1fr}}
